@@ -139,7 +139,7 @@ public class SwerveModuleOffboard {
         return val * 360.0;
     } else {
         /* Report error and retry later */
-        System.out.println("Error reading CANcoder position! Robot will not drive straight!");
+        // System.out.println("Error reading CANcoder position! Robot will not drive straight!");
         return 0.0;
     }
   }
@@ -228,7 +228,7 @@ public class SwerveModuleOffboard {
         m_turningEncoder.setPosition(Units.degreesToRadians(val * 360.0 - m_canCoderOffsetDegrees));
     } else {
         /* Report error and retry later */
-        System.out.println("Error reading CANcoder position! Robot will not drive straight!");
+        // System.out.println("Error reading CANcoder position! Robot will not drive straight!");
     }
 
     // Math check! Is reading the SparkMax position good enough?

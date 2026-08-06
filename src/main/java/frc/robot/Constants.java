@@ -58,39 +58,35 @@ public final class Constants {
     // The positive X axis points ahead, the positive Y axis points left, and the positive Z axis points up.
     // We use NWU here because the rest of the library, and math in general, use NWU axes convention.
     // https://docs.wpilib.org/en/stable/docs/software/hardware-apis/motors/wpi-drive-classes.html#axis-conventions
-    public static final int kFrontLeftDriveMotorPort = 8; // 8
-    public static final int kFrontRightDriveMotorPort = 3; // 3
-    public static final int kRearLeftDriveMotorPort = 17; // 17
-    public static final int kRearRightDriveMotorPort = 20; // 20
+    public static final int kFrontLeftDriveMotorPort = 1; // 8
+    public static final int kFrontRightDriveMotorPort = 2; // 3
+    public static final int kRearLeftDriveMotorPort = 4; // 17
+    public static final int kRearRightDriveMotorPort = 3; // 20
 
-    public static final int kFrontLeftTurningMotorPort = 10; // 10
-    public static final int kFrontRightTurningMotorPort = 5; // 5
-    public static final int kRearLeftTurningMotorPort = 19; // 19
-    public static final int kRearRightTurningMotorPort = 22; // 22
+    public static final int kFrontLeftTurningMotorPort = 5; // 10
+    public static final int kFrontRightTurningMotorPort = 6; // 5
+    public static final int kRearLeftTurningMotorPort = 8; // 19
+    public static final int kRearRightTurningMotorPort = 7; // 22
 
     public static final int kFrontLeftMagEncoderPort = 9; // 9
-    public static final int kFrontRightMagEncoderPort = 4; // 4
-    public static final int kRearLeftMagEncoderPort = 18; // 18
-    public static final int kRearRightMagEncoderPort = 21; // 21
+    public static final int kFrontRightMagEncoderPort = 10; // 4
+    public static final int kRearLeftMagEncoderPort = 12; // 18
+    public static final int kRearRightMagEncoderPort = 11; // 21
 
-    public static final int kRightElevatorMotorPort = 2;
-    public static final int kIndexerMotorPortL = 6;
-    public static final int kIndexerMotorPortR = 23;
-    public static final int kIntakeRollerMotorPort = 11;
-    public static final int kIntakePivotMotorPort = 12;
-    public static final int kLeftElevatorMotorPort = 13;
-    public static final int kScoringMechanismPivotMotorPort = 14;
-    public static final int kCoralScoringMotorPort = 15;
-    public static final int kAlgaeScoringMotorPort = 16;
+    public static final int kIntakePivotMotorPort = 13; // 13
+    public static final int kIntakeRollerMotorPort = 14; // 14 
+    public static final int kIndexerMotorPort = 15; // 15
+    public static final int kLeftShooterMotorPort = 16; // 16
+    public static final int kRightShooterMotorPort = 17; // 17
 
     // Only disable the steering angle optimizer when measuring the CANcoder offsets!
     public static final boolean DISABLE_ANGLE_OPTIMIZER = false;
 
     // Note: Zeroing the CanCoder in Tuner X doesn't seem to affect the reported absolute position.
-    public static final double kFrontLeftMagEncoderOffsetDegrees_NoNo = 0.685547 * 360; // 10
-    public static final double kFrontRightMagEncoderOffsetDegrees_NoNo = 0.190918 * 360; // 9
-    public static final double kRearLeftMagEncoderOffsetDegrees_NoNo = 0.030273 * 360; // 11
-    public static final double kRearRightMagEncoderOffsetDegrees_NoNo = 0.723896 * 360; // 12
+    public static final double kFrontLeftMagEncoderOffsetDegrees_NoNo = 0.226562 * 360; // 10
+    public static final double kFrontRightMagEncoderOffsetDegrees_NoNo = 0.533447 * 360; // 9
+    public static final double kRearLeftMagEncoderOffsetDegrees_NoNo = 0.691650 * 360; // 11
+    public static final double kRearRightMagEncoderOffsetDegrees_NoNo = 0.184570 * 360; // 12
 
     public static final double kFrontLeftMagEncoderOffsetDegrees_Swivels = 81.12;
     public static final double kFrontRightMagEncoderOffsetDegrees_Swivels = 133.77;
@@ -111,7 +107,7 @@ public final class Constants {
             new Translation2d(-kWheelBase / 2, kTrackWidth / 2),  // Rear Left Quadrant
             new Translation2d(-kWheelBase / 2, -kTrackWidth / 2));  // Rear Right Quadrant
 
-    public static final int kIMU_ID = 7;
+    public static final int kIMU_ID = 18;
 
     public static int kSwerveFL_enum = 0;
     public static int kSwerveFR_enum = 1;
