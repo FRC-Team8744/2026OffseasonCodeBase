@@ -12,6 +12,10 @@ import frc.robot.Constants.SwerveConstants;
 import frc.robot.subsystems.ColorInterface;
 import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.alignment.AlignToHub;
+import frc.robot.subsystems.mechanisms.Indexer;
+import frc.robot.subsystems.mechanisms.Intake;
+import frc.robot.subsystems.mechanisms.IntakePivot;
+import frc.robot.subsystems.mechanisms.Shooter;
 import frc.robot.subsystems.vision.PhotonVisionGS;
 import frc.robot.subsystems.vision.PhotonVisionGS2;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -39,6 +43,10 @@ public class RobotContainer {
   private CommandXboxController m_driver = new CommandXboxController(OIConstants.kDriverControllerPort);
   private CommandXboxController m_coDriver = new CommandXboxController(1);
   private AutoCommandManager m_autoManager = new AutoCommandManager(m_vision, m_vision2, m_robotDrive, m_alignToHub);
+  private Indexer m_indexer = new Indexer();
+  private Intake m_intake = new Intake();
+  private IntakePivot m_IntakePivot = new IntakePivot();
+  private Shooter m_Shooter = new Shooter();
   
   
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
@@ -74,6 +82,14 @@ public class RobotContainer {
     m_driver.back().onTrue(Commands.runOnce (() -> m_robotDrive.zeroGyro()));
     m_driver.rightStick()
     .toggleOnTrue(Commands.runOnce(() -> Constants.isAutoRotate = Constants.isAutoRotate == RotationEnum.ALIGNTOHUB ? RotationEnum.NONE : RotationEnum.ALIGNTOHUB));
+    m_driver.a().whileTrue(Commands.runOnce(() -> m_indexer.setIndexerSpeed(0.5)))
+    .whileFalse(Commands.runOnce(() -> m_indexer.stopIndexer()));
+    m_driver.b().whileTrue(Commands.runOnce(() -> m_IntakePivot.intakeSetPosition(m_IntakePivot.intakeDownValue)))
+    .whileFalse(Commands.runOnce(() -> m_IntakePivot.intakeStopPosition()));
+    m_driver.y().whileTrue(Commands.runOnce(() -> m_intake.setIntakeSpeed(0.1)))
+    .whileFalse(Commands.runOnce(() -> m_intake.stopIntake()));
+    m_driver.x().whileTrue(Commands.runOnce(() -> m_IntakePivot.intakeSetPosition(0)))
+    .whileFalse(Commands.runOnce(() -> m_IntakePivot.intakeStopPosition()));
   }
 
   public Command getAutonomousCommand() {

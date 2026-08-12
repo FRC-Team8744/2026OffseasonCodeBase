@@ -15,7 +15,7 @@ import frc.robot.Constants;
 
 public class Intake extends SubsystemBase {
   /** Creates a new Intake. */
-  private SparkMax m_intakeMotor = new SparkMax(Constants.SwerveConstants.kIntakeRollerMotorPort, MotorType.kBrushless);
+  private SparkMax m_intakeMotor;
 
   public Intake() {
     m_intakeMotor = new SparkMax(Constants.SwerveConstants.kIntakeRollerMotorPort, MotorType.kBrushless);

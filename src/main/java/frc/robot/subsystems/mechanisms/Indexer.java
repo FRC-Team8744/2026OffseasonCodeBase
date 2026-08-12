@@ -11,12 +11,13 @@ import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkMax;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 public class Indexer extends SubsystemBase {
   /** Creates a new Indexer. */
-  private SparkMax m_indexerMotor = new SparkMax(Constants.SwerveConstants.kIndexerMotorPort, MotorType.kBrushless);
+  private SparkMax m_indexerMotor;
   
   public Indexer() {
     m_indexerMotor = new SparkMax(Constants.SwerveConstants.kIndexerMotorPort, MotorType.kBrushless);
@@ -27,7 +28,7 @@ public class Indexer extends SubsystemBase {
   }
 
   public void setIndexerSpeed(double speed) {
-    m_indexerMotor.set(speed);
+    m_indexerMotor.set(-speed);
   }
 
   public void stopIndexer() {
@@ -37,5 +38,6 @@ public class Indexer extends SubsystemBase {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
+    SmartDashboard.putNumber("indexer applied output", m_indexerMotor.getAppliedOutput());
   }
 }
